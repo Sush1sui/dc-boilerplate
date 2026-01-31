@@ -8,6 +8,12 @@ Features
 - Command and event loaders (drop-in files).
 - Simple CLI shim for running the bot after publishing.
 
+Clone command
+
+```bash
+bunx @sush1sui/dc-boilerplate my-bot
+```
+
 Quickstart (local)
 
 1. Install dependencies:

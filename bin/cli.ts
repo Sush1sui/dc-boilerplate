@@ -39,6 +39,22 @@ if (!fs.existsSync(cwd)) {
   process.exit(1);
 }
 
+// Remove installer `bin/` folder from the cloned template so the user's new project
+// doesn't include this CLI.
+const binPath = path.join(cwd, "bin");
+if (fs.existsSync(binPath)) {
+  try {
+    if (typeof fs.rmSync === "function") {
+      fs.rmSync(binPath, { recursive: true, force: true });
+    } else {
+      (fs as any).rmdirSync(binPath, { recursive: true });
+    }
+    console.log("Removed installer 'bin/' from cloned project.");
+  } catch (e) {
+    console.warn("Could not remove bin/ from cloned project:", e);
+  }
+}
+
 // Install dependencies: prefer bun if available, otherwise npm
 let installer = "npm install";
 try {
