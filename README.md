@@ -40,10 +40,6 @@ Configuration & Where to edit
 
 - CLI entry: `bin/cli.ts` — sets `BOT_TOKEN` and imports `src/index.ts`.
 
-Environment
-
-- `BOT_TOKEN` — your bot token. Can be provided via env or `--token` CLI flag.
-
 Publishing notes
 
 - Ensure `package.json` `bin` field is correct and the `bin/` files are included in the package.

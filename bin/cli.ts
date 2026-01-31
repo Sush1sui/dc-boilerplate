@@ -1,45 +1,56 @@
 #!/usr/bin/env bun
 
-/* Simple CLI to start the bot package via bunx.
-   Usage examples:
-     bunx @sush1sui/dc-boilerplate --token <BOT_TOKEN>
-     bunx @sush1sui/dc-boilerplate my-bot --token <BOT_TOKEN>
-   If --token is omitted the existing BOT_TOKEN env var is used.
-*/
+import { execSync } from "child_process";
+import fs from "fs";
+import path, { dirname } from "path";
 
 function printHelp() {
-  console.log(`Usage: dc-boilerplate [name] [--token <BOT_TOKEN>]
-
-Options:
-  -t, --token <BOT_TOKEN>   Set BOT_TOKEN env var for this run
-  -h, --help                Show this help
-`);
+  console.log(
+    "Usage: dc-boilerplate <directory-name>\n\nClones the dc-boilerplate repo into <directory-name> and installs dependencies.",
+  );
 }
 
 const argv = process.argv.slice(2);
-let token: string | undefined = undefined;
-let nameArg: string | undefined = undefined;
-
-for (let i = 0; i < argv.length; i++) {
-  const a = argv[i];
-  if (a === "-h" || a === "--help") {
-    printHelp();
-    process.exit(0);
-  }
-  if (a === "-t" || a === "--token") {
-    token = argv[i + 1];
-    i++;
-    continue;
-  }
-  if (!nameArg) nameArg = a;
+if (argv.length === 0 || argv[0] === "-h" || argv[0] === "--help") {
+  printHelp();
+  process.exit(0);
 }
 
-if (token) process.env.BOT_TOKEN = token;
-if (nameArg) console.log(`Starting bot: ${nameArg}`);
+const dirName = argv[0];
+const repo = "https://github.com/Sush1sui/dc-boilerplate.git";
 
-// Import the project's entry which starts the server and bot
-// Use a dynamic import so we run after env is set.
-import("../src/index.ts").catch((err) => {
-  console.error("Failed to start bot from CLI:", err);
+const run = (cmd: string) => {
+  try {
+    execSync(cmd, { stdio: "inherit" });
+    return true;
+  } catch (e) {
+    console.error(`Failed: ${cmd}`);
+    return false;
+  }
+};
+
+console.log(`Cloning ${repo} into ${dirName}...`);
+if (!run(`git clone --depth 1 ${repo} ${dirName}`)) process.exit(1);
+if (!dirname || dirname.length === 0) process.exit(1);
+
+const cwd = path.resolve(process.cwd(), dirName!);
+if (!fs.existsSync(cwd)) {
+  console.error(`Directory ${cwd} not found after clone.`);
   process.exit(1);
-});
+}
+
+// Install dependencies: prefer bun if available, otherwise npm
+let installer = "npm install";
+try {
+  execSync("bun -v", { stdio: "ignore" });
+  installer = "bun install";
+} catch {
+  installer = "npm install";
+}
+
+console.log(`Installing dependencies with ${installer}...`);
+if (!run(`cd ${cwd} && ${installer}`)) process.exit(1);
+
+console.log("Done. To get started:");
+console.log(`  cd ${dirName}`);
+console.log("  bun run dev  # or npm start");
