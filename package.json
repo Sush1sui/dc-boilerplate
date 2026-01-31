@@ -2,7 +2,7 @@
   "name": "@sush1sui/dc-boilerplate",
   "module": "index.ts",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "bin": {
     "dc-boilerplate": "bin/cli.ts"
   },
