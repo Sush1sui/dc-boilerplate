@@ -1,0 +1,23 @@
+{
+  "name": "@sush1sui/dc-boilerplate",
+  "module": "index.ts",
+  "type": "module",
+  "bin": {
+    "dc-boilerplate": "bin/cli.ts"
+  },
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "start": "bun run src/index.ts"
+  },
+  "private": true,
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "discord.js": "^14.25.1"
+  }
+}
