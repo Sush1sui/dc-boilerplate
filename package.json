@@ -2,6 +2,7 @@
   "name": "@sush1sui/dc-boilerplate",
   "module": "index.ts",
   "type": "module",
+  "version": "0.1.0",
   "bin": {
     "dc-boilerplate": "bin/cli.ts"
   },
@@ -9,7 +10,11 @@
     "dev": "bun run --hot src/index.ts",
     "start": "bun run src/index.ts"
   },
-  "private": true,
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sush1sui/dc-boilerplate"
+  },
   "license": "MIT",
   "devDependencies": {
     "@types/bun": "latest"
